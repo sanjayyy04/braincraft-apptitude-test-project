@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        .pop-up {
+            background-color: rgb(255, 255, 255);
+            /* border: 2px solid rgb(255, 255, 255); */
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px #000000; 
+            width: 25%;
+            height: 70vh;
+            padding: 2em;
+            display: flex;
+            flex-direction: column;
+            /* justify-content: center; */
+            align-items: center;
+            /* display: none; */
+            transition: all 1s ease;
+            animation: fade .5s;
+        }
+
+        @keyframes fade {
+            0% {
+                opacity: 0;
+            }
+        }
+
+
+        #close {
+            width: 30px;
+            margin-left: 100%;
+
+            &:hover {
+                background-color: red;
+                cursor: pointer;
+                transition: all .5s ease;
+                border-radius: 20px;
+                 scale: 1.2;
+            }
+        }
+
+        #user_img {
+            width: 40px;
+
+            &:hover {
+               scale: 1.2;
+                cursor: pointer;
+                transition: all .5s ease;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <img src="user2.png" alt="user" id="user_img">
+    <div class="pop-up" id="pop-up">
+        <img src="close.png" alt="close" id="close">
+        <h1>user Profile</h1>
+        name : sanjay
+        <br>
+        age : 20yr
+        <br>
+        score : 30
+    </div>
+
+    <script>
+        let user_img = document.getElementById("user_img");
+        let pop_up = document.getElementById("pop-up");
+        let close = document.getElementById("close");
+
+        user_img.addEventListener("click", function () {
+
+            pop_up.style.display = "flex";
+
+        });
+
+        close.addEventListener("click", function () {
+            pop_up.style.display = "none";
+            user_img.style.display = "inline";
+        });
+    </script>
+</body>
+
+</html>
